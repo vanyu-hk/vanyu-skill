@@ -1,0 +1,20 @@
+name: Skill tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ['3.10', '3.12']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s skills/vps-route-inspector/tests -v
+      - run: python skills/vps-route-inspector/scripts/inspect_route.py skills/vps-route-inspector/examples/mtr-forward.txt --format mtr --direction forward --destination-reached

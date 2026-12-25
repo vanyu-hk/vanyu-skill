@@ -1,1 +1,46 @@
-# vanyu-skill
+# Vanyu Skills
+
+**Small, practical, reproducible tools for developers and everyday technical work.**
+
+一套可以独立下载、运行和验证的开源 Agent Skills。每个 Skill 解决一个具体问题，不依赖作者的私有账号、服务器或聊天记录。
+
+## Skills / 技能目录
+
+| Skill | What it does | Requirements |
+| --- | --- | --- |
+| [VPS Route Inspector](skills/vps-route-inspector/SKILL.md) | Analyze traceroute and MTR reports offline; identify observed ASN families and distinguish intermediate probe loss from destination loss. / 离线路由诊断，区分去回程证据与中间跳丢包 | Python 3.10+; no packages, keys or network required |
+
+## Try it without an AI agent / 不用 AI 也能跑
+
+```sh
+git clone https://github.com/vanyu-hk/vanyu-skill.git
+cd vanyu-skill
+python3 skills/vps-route-inspector/scripts/inspect_route.py skills/vps-route-inspector/examples/mtr-forward.txt --direction forward --format mtr
+python3 -m unittest discover -s skills/vps-route-inspector/tests -v
+```
+
+Expected: observed AS4837 and AS9929, intermediate-hop loss warning, no automatic assertion about return routing or 4K performance. The included report is synthetic. See the [walkthrough](skills/vps-route-inspector/examples/README.md) for the output and troubleshooting notes.
+
+## Use as an Agent Skill / 安装到项目
+
+For a project using Codex, copy the entire skill folder (not only SKILL.md) into its `.agents/skills/`. For example, from the project root:
+
+```sh
+mkdir -p .agents/skills
+cp -R /path/to/vanyu-skill/skills/vps-route-inspector .agents/skills/
+```
+
+Restart or refresh the agent if necessary, then request: `$vps-route-inspector Analyze this MTR report as a forward trace.`
+The same folder is portable to other agents that support the Agent Skills format; use their documented skill directory for your version. No agent is needed to run the script above.
+
+Review the files before installing any Skill. Do not upload live logs with secrets, customer IPs or subscription links. This project's offline CLI never sends data outside the machine.
+
+## Quality policy / 收录标准
+
+- Solve a recurring problem, show a concrete before/after or sample result.
+- Include working commands, dependencies, known limits, safe defaults, and synthetic or appropriately licensed sample data.
+- Run automated tests and a clean-room example before publishing. Do not claim support for an untested platform.
+- Keep each skill independent and versioned; add third-party code only with provenance and compatible license.
+- Prefer deterministic code; optional AI adds explanation, not hidden infrastructure.
+
+[Contributing](CONTRIBUTING.md) · [Development standard](docs/DEVELOPMENT.md) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE)
