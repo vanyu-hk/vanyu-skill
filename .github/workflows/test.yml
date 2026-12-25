@@ -18,3 +18,6 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -s skills/vps-route-inspector/tests -v
       - run: python skills/vps-route-inspector/scripts/inspect_route.py skills/vps-route-inspector/examples/mtr-forward.txt --format mtr --direction forward --destination-reached
+      - run: python -m unittest discover -s skills/skill-builder/tests -v
+      - run: python skills/skill-builder/scripts/build_skill.py check skills/skill-builder
+      - run: python skills/skill-builder/scripts/build_skill.py check skills/vps-route-inspector

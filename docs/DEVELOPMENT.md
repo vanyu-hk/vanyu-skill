@@ -4,6 +4,8 @@
 
 A user who has never met the author should be able to identify the use case, install the declared requirements, copy the example, run it, and compare the result without private accounts or infrastructure. An AI-only workflow must state the supported agent and model/access requirements. A tool with deterministic behavior must expose a standalone command. No placeholder functions or untested claims of support.
 
+Use the [Skill Builder](../skills/skill-builder/SKILL.md) to scaffold a draft and check basic structure. The check is intentionally not a substitute for functional tests, privacy review, or agent evaluation.
+
 ## 2. Directory contract
 
 ```text

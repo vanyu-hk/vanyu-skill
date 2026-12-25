@@ -9,6 +9,7 @@
 | Skill | What it does | Requirements |
 | --- | --- | --- |
 | [VPS Route Inspector](skills/vps-route-inspector/SKILL.md) | Analyze traceroute and MTR reports offline; identify observed ASN families and distinguish intermediate probe loss from destination loss. / 离线路由诊断，区分去回程证据与中间跳丢包 | Python 3.10+; no packages, keys or network required |
+| [Skill Builder](skills/skill-builder/SKILL.md) | Turn proven workflows into reproducible skills; generate a safe draft and check release structure. / 将实际工作提炼成可独立复用的 Skill | Python 3.10+; offline, no dependencies |
 
 ## Try it without an AI agent / 不用 AI 也能跑
 
@@ -21,6 +22,17 @@ python3 -m unittest discover -s skills/vps-route-inspector/tests -v
 
 Expected: observed AS4837 and AS9929, intermediate-hop loss warning, no automatic assertion about return routing or 4K performance. The included report is synthetic. See the [walkthrough](skills/vps-route-inspector/examples/README.md) for the output and troubleshooting notes.
 
+### Build your own Skill / 创建自己的 Skill
+
+```sh
+mkdir skill-playground
+python3 skills/skill-builder/scripts/build_skill.py init log-summary --parent skill-playground --description "Summarize saved service logs."
+python3 skills/skill-builder/scripts/build_skill.py check skills/skill-builder
+python3 -m unittest discover -s skills/skill-builder/tests -v
+```
+
+`init` creates a draft, not a finished tool. `check` verifies minimal structure and draft markers, not correctness or security. See the [complete walkthrough](skills/skill-builder/examples/README.md) and [release checklist](skills/skill-builder/references/release-checklist.md).
+
 ## Use as an Agent Skill / 安装到项目
 
 For a project using Codex, copy the entire skill folder (not only SKILL.md) into its `.agents/skills/`. For example, from the project root:
@@ -31,6 +43,8 @@ cp -R /path/to/vanyu-skill/skills/vps-route-inspector .agents/skills/
 ```
 
 Restart or refresh the agent if necessary, then request: `$vps-route-inspector Analyze this MTR report as a forward trace.`
+For building reusable skills, copy `skills/skill-builder` instead and invoke `$skill-builder` with a proven workflow.
+
 The same folder is portable to other agents that support the Agent Skills format; use their documented skill directory for your version. No agent is needed to run the script above.
 
 Review the files before installing any Skill. Do not upload live logs with secrets, customer IPs or subscription links. This project's offline CLI never sends data outside the machine.
