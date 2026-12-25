@@ -21,3 +21,6 @@ jobs:
       - run: python -m unittest discover -s skills/skill-builder/tests -v
       - run: python skills/skill-builder/scripts/build_skill.py check skills/skill-builder
       - run: python skills/skill-builder/scripts/build_skill.py check skills/vps-route-inspector
+      - run: python -m unittest discover -s skills/experience-distiller/tests -v
+      - run: python skills/experience-distiller/scripts/distill.py check skills/experience-distiller/examples/intermediate-loss.json
+      - run: python skills/skill-builder/scripts/build_skill.py check skills/experience-distiller

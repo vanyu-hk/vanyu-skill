@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "mtr-intermediate-loss",
+  "title": "Do not mistake an intermediate MTR hop's missing replies for end-to-end loss",
+  "status": "verified",
+  "question": "A middle hop reports loss but later hops reply; should I diagnose a broken link?",
+  "observation": "VPS Route Inspector's synthetic MTR fixture has an intermediate loss warning and later replies. The parser flags non-persistent intermediate loss instead of inferring destination loss.",
+  "evidence": [
+    {
+      "kind": "synthetic-test",
+      "reference": "vps-route-inspector/tests/test_route.py, test_mtr_fixture",
+      "result": "The test checks the intermediate_loss_not_persistent finding and separately verifies destination latency of 170.7 ms in the fixture."
+    },
+    {
+      "kind": "synthetic-test",
+      "reference": "vps-route-inspector/tests/test_route.py, test_return_unconfirmed",
+      "result": "The test checks that an unanswered hop with later replies does not establish a verified destination."
+    }
+  ],
+  "lesson": "Treat missing intermediate probe replies as a clue only. First confirm destination identity and loss, then repeat a relevant probe before diagnosing an end-to-end fault.",
+  "applies_when": [
+    "An MTR or traceroute report includes missing intermediate replies and later hops that respond.",
+    "The operator can distinguish destination confirmation from a last displayed hop."
+  ],
+  "does_not_apply_when": [
+    "Persistent loss continues through a confirmed destination or other independent tests establish disruption; investigate further.",
+    "A synthetic parser test does not prove a live route is healthy, identify the return path, or determine available bandwidth."
+  ],
+  "verify_next_time": "Run the saved-report analyzer with the known direction; compare intermediate and confirmed destination loss. Independently verify the destination and rerun representative probes when authorized. The parser alone does not establish live network quality.",
+  "tags": ["network", "mtr", "evidence", "troubleshooting"]
+}
